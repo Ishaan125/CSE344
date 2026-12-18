@@ -1,0 +1,23 @@
+# Login races with creation of the account.
+barrier
+login newcomer password
+quit
+*
+Logged in as newcomer
+Goodbye
+|
+Login failed
+Goodbye
+*
+
+# Concurrent session 2
+barrier
+create newcomer password 1000
+quit
+*
+Created user newcomer
+Goodbye
+|
+Created user newcomer
+Goodbye
+*

@@ -1,0 +1,40 @@
+# Reservation listing races with creation of the reservation.
+create user1 user1 1000
+login user1 user1
+search "Seattle, WA" "Boston, MA" 1 1 1
+barrier
+barrier
+book 0
+quit
+*
+Created user user1
+Logged in as user1
+Itinerary 0: 1 flight(s), 299 minutes
+    ID:3607 Day:1 Carrier:AS CarrierNum:306 Origin:'Seattle, WA' Dest:'Boston, MA' Duration:299 Capacity:48 Price:555
+Booked flight(s), reservation ID: 1
+Goodbye
+|
+Created user user1
+Logged in as user1
+Itinerary 0: 1 flight(s), 299 minutes
+    ID:3607 Day:1 Carrier:AS CarrierNum:306 Origin:'Seattle, WA' Dest:'Boston, MA' Duration:299 Capacity:48 Price:555
+Booked flight(s), reservation ID: 1
+Goodbye
+*
+
+# Concurrent session 2 logs into the same user and lists reservations.
+barrier
+login user1 user1
+barrier
+reservations
+quit
+*
+Logged in as user1
+No reservations found
+Goodbye
+|
+Logged in as user1
+Reservation 1 (unpaid):
+    ID:3607 Day:1 Carrier:AS CarrierNum:306 Origin:'Seattle, WA' Dest:'Boston, MA' Duration:299 Capacity:48 Price:555
+Goodbye
+*

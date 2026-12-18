@@ -1,0 +1,11 @@
+# Verify that a search with no matching flights reports no results
+
+# commands to execute:
+search "No Such Origin" "No Such Destination" 1 1 1
+quit
+*
+
+# expected output:
+No flights match your selection
+Goodbye
+*

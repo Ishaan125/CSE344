@@ -1,0 +1,69 @@
+# Two users race to book the last seat on the same flight.
+create user1 user1 1000
+login user1 user1
+search "Providence, RI" "Washington, DC" 0 22 4
+barrier
+book 2
+quit
+*
+Created user user1
+Logged in as user1
+Itinerary 0: 1 flight(s), 78 minutes
+    ID:421020 Day:22 Carrier:WN CarrierNum:2418 Origin:'Providence, RI' Dest:'Washington, DC' Duration:78 Capacity:143 Price:382
+Itinerary 1: 1 flight(s), 81 minutes
+    ID:422121 Day:22 Carrier:WN CarrierNum:824 Origin:'Providence, RI' Dest:'Washington, DC' Duration:81 Capacity:175 Price:194
+Itinerary 2: 1 flight(s), 82 minutes
+    ID:422887 Day:22 Carrier:YX CarrierNum:4545 Origin:'Providence, RI' Dest:'Washington, DC' Duration:82 Capacity:1 Price:567
+Itinerary 3: 1 flight(s), 85 minutes
+    ID:413470 Day:22 Carrier:OH CarrierNum:5138 Origin:'Providence, RI' Dest:'Washington, DC' Duration:85 Capacity:80 Price:115
+Booked flight(s), reservation ID: 1
+Goodbye
+|
+Created user user1
+Logged in as user1
+Itinerary 0: 1 flight(s), 78 minutes
+    ID:421020 Day:22 Carrier:WN CarrierNum:2418 Origin:'Providence, RI' Dest:'Washington, DC' Duration:78 Capacity:143 Price:382
+Itinerary 1: 1 flight(s), 81 minutes
+    ID:422121 Day:22 Carrier:WN CarrierNum:824 Origin:'Providence, RI' Dest:'Washington, DC' Duration:81 Capacity:175 Price:194
+Itinerary 2: 1 flight(s), 82 minutes
+    ID:422887 Day:22 Carrier:YX CarrierNum:4545 Origin:'Providence, RI' Dest:'Washington, DC' Duration:82 Capacity:1 Price:567
+Itinerary 3: 1 flight(s), 85 minutes
+    ID:413470 Day:22 Carrier:OH CarrierNum:5138 Origin:'Providence, RI' Dest:'Washington, DC' Duration:85 Capacity:80 Price:115
+Booking failed
+Goodbye
+*
+
+# Concurrent session 2
+create user2 user2 1000
+login user2 user2
+search "Providence, RI" "Washington, DC" 0 22 4
+barrier
+book 2
+quit
+*
+Created user user2
+Logged in as user2
+Itinerary 0: 1 flight(s), 78 minutes
+    ID:421020 Day:22 Carrier:WN CarrierNum:2418 Origin:'Providence, RI' Dest:'Washington, DC' Duration:78 Capacity:143 Price:382
+Itinerary 1: 1 flight(s), 81 minutes
+    ID:422121 Day:22 Carrier:WN CarrierNum:824 Origin:'Providence, RI' Dest:'Washington, DC' Duration:81 Capacity:175 Price:194
+Itinerary 2: 1 flight(s), 82 minutes
+    ID:422887 Day:22 Carrier:YX CarrierNum:4545 Origin:'Providence, RI' Dest:'Washington, DC' Duration:82 Capacity:1 Price:567
+Itinerary 3: 1 flight(s), 85 minutes
+    ID:413470 Day:22 Carrier:OH CarrierNum:5138 Origin:'Providence, RI' Dest:'Washington, DC' Duration:85 Capacity:80 Price:115
+Booking failed
+Goodbye
+|
+Created user user2
+Logged in as user2
+Itinerary 0: 1 flight(s), 78 minutes
+    ID:421020 Day:22 Carrier:WN CarrierNum:2418 Origin:'Providence, RI' Dest:'Washington, DC' Duration:78 Capacity:143 Price:382
+Itinerary 1: 1 flight(s), 81 minutes
+    ID:422121 Day:22 Carrier:WN CarrierNum:824 Origin:'Providence, RI' Dest:'Washington, DC' Duration:81 Capacity:175 Price:194
+Itinerary 2: 1 flight(s), 82 minutes
+    ID:422887 Day:22 Carrier:YX CarrierNum:4545 Origin:'Providence, RI' Dest:'Washington, DC' Duration:82 Capacity:1 Price:567
+Itinerary 3: 1 flight(s), 85 minutes
+    ID:413470 Day:22 Carrier:OH CarrierNum:5138 Origin:'Providence, RI' Dest:'Washington, DC' Duration:85 Capacity:80 Price:115
+Booked flight(s), reservation ID: 1
+Goodbye
+*

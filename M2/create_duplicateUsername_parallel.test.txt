@@ -1,0 +1,23 @@
+# Two sessions concurrently attempt to create the same username.
+barrier
+create shared shared 1000
+quit
+*
+Created user shared
+Goodbye
+|
+Failed to create user
+Goodbye
+*
+
+# Concurrent session 2
+barrier
+create shared shared 1000
+quit
+*
+Failed to create user
+Goodbye
+|
+Created user shared
+Goodbye
+*
